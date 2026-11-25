@@ -1,0 +1,13 @@
+sample	group	assay	replicate	fastq_1	fastq_2
+WT1_Input	WT	Input	1	data/WT1_Input_R1.fastq.gz	data/WT1_Input_R2.fastq.gz
+WT1_RIP	WT	RIP	1	data/WT1_RIP_R1.fastq.gz	data/WT1_RIP_R2.fastq.gz
+WT2_Input	WT	Input	2	data/WT2_Input_R1.fastq.gz	data/WT2_Input_R2.fastq.gz
+WT2_RIP	WT	RIP	2	data/WT2_RIP_R1.fastq.gz	data/WT2_RIP_R2.fastq.gz
+WT3_Input	WT	Input	3	data/WT3_Input_R1.fastq.gz	data/WT3_Input_R2.fastq.gz
+WT3_RIP	WT	RIP	3	data/WT3_RIP_R1.fastq.gz	data/WT3_RIP_R2.fastq.gz
+KO1_Input	KO	Input	1	data/KO1_Input_R1.fastq.gz	data/KO1_Input_R2.fastq.gz
+KO1_RIP	KO	RIP	1	data/KO1_RIP_R1.fastq.gz	data/KO1_RIP_R2.fastq.gz
+KO2_Input	KO	Input	2	data/KO2_Input_R1.fastq.gz	data/KO2_Input_R2.fastq.gz
+KO2_RIP	KO	RIP	2	data/KO2_RIP_R1.fastq.gz	data/KO2_RIP_R2.fastq.gz
+KO3_Input	KO	Input	3	data/KO3_Input_R1.fastq.gz	data/KO3_Input_R2.fastq.gz
+KO3_RIP	KO	RIP	3	data/KO3_RIP_R1.fastq.gz	data/KO3_RIP_R2.fastq.gz
