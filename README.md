@@ -37,6 +37,8 @@ The workflows encompass:
 - Post-trimming quality control using FastQC.
 - Genome alignment using STAR.
 - BAM indexing using SAMtools.
+- Aggregation of quality control and alignment reports using MultiQC.
+
 
 **Input:** Paired-end FASTQ files, `samples.tsv` and STAR genome index.
 
