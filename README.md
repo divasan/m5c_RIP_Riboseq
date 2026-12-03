@@ -287,4 +287,31 @@ The final two arguments specify the control and comparison groups, respectively.
 | Medium confidence | FDR < 0.25 and absolute log2FC ≥ 1 |
 | Exploratory | Absolute log2FC ≥ 1.5 |
 
+### Method 2. anota2seq
+
+**Script:** `Ribo/anota2seq/01_anota2seq.R`
+
+Uses analysis of partial variance (APV) to distinguish translational regulation, changes in mRNA abundance and translational buffering between experimental conditions.
+
+**Input:** Matched RNA-seq and Ribo-seq count matrices and sample metadata generated in step 04.
+
+**Submission:**
+
+```bash
+Rscript anota2seq/01_anota2seq.R \
+    results/TE/ribo_featurecounts_clean.tsv \
+    results/TE/rna_salmon_input_clean.tsv \
+    results/TE/sample_metadata.tsv \
+    results/anota2seq \
+    WT KO
+```
+
+The final two arguments specify the control and comparison groups, respectively.
+
+**Output:** Results in `results/anota2seq/KO_vs_WT/`.
+
+- `anota2seq_pre_run.rds`
+- `anota2seq_post_run.rds`
+- `tables/` — Exported analysis results.
+
 
