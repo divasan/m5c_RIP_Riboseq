@@ -122,3 +122,24 @@ sbatch 04_featureCounts.sh \
 
 Steps 02, 03 and 04 independently use the BAM files generated in step 01.
 
+## 2. Ribo-seq Analysis
+
+### Software and Versions
+
+| Software | Version |
+|----------|---------|
+| [fastp](https://doi.org/10.1093/bioinformatics/bty560) | 1.4.0 |
+| [Bowtie2](https://doi.org/10.1038/nmeth.1923) | 2.5.4 |
+| [SAMtools](https://doi.org/10.1093/gigascience/giab008) | 1.17 |
+| [Subread (featureCounts)](https://doi.org/10.1093/bioinformatics/btt656) | 2.1.1 |
+| [R](https://www.r-project.org/) | 4.3.1 |
+| [DESeq2](https://doi.org/10.1186/s13059-014-0550-8) | 1.42.1 |
+| [anota2seq](https://doi.org/10.1093/nar/gkz223) | 1.24.0 |
+
+### Reference Annotation
+
+- Organism: *Mus musculus*
+- Reference genome: GRCm39 (mm39)
+- Gene annotation: [GENCODE vM32](https://www.gencodegenes.org/mouse/release_M32.html)
+
+
