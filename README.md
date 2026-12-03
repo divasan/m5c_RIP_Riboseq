@@ -7,3 +7,23 @@ The workflows encompass:
 - **meRIP-seq:** Read preprocessing, genome alignment, RNA methylation-associated peak calling and differential enrichment analysis.
 - **Ribo-seq:** Read preprocessing, alignment, mapping quality filtering and region-specific ribosome occupancy quantification.
 - **Translational efficiency:** Integration of matched RNA-seq and Ribo-seq data using DESeq2 and anota2seq to investigate differential translational efficiency and translational buffering.
+
+## 1. meRIP-seq Analysis
+
+### Software and Versions
+
+| Software | Version |
+|----------|---------|
+| [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) | 0.12.1 |
+| [Trim Galore](https://github.com/FelixKrueger/TrimGalore) | 2.2.0 |
+| [STAR](https://doi.org/10.1093/bioinformatics/bts635) | 2.7.11b |
+| [SAMtools](https://doi.org/10.1093/gigascience/giab008) | 1.17 |
+| [R](https://www.r-project.org/) | 4.3.1 |
+| [exomePeak2](https://bioconductor.org/packages/exomePeak2/) | 1.14.3 |
+| [BiocParallel](https://bioconductor.org/packages/BiocParallel/) | 1.36.0 |
+| [Subread (featureCounts)](https://doi.org/10.1093/bioinformatics/btt656) | 2.1.1 |
+
+### Reference Annotation
+
+- Organism: *Mus musculus*
+- Gene annotation: [GENCODE vM32](https://www.gencodegenes.org/mouse/release_M32.html)
