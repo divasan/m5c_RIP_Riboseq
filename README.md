@@ -312,6 +312,6 @@ The final two arguments specify the control and comparison groups, respectively.
 
 - `anota2seq_pre_run.rds`
 - `anota2seq_post_run.rds`
-- `tables/` — Exported analysis results.
+- `tables/` - Exported analysis results.
 
 
