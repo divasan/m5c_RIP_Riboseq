@@ -27,3 +27,96 @@ The workflows encompass:
 
 - Organism: *Mus musculus*
 - Gene annotation: [GENCODE vM32](https://www.gencodegenes.org/mouse/release_M32.html)
+
+### 01. Read Preprocessing and Alignment
+
+**Script:** `RIP/01_FastQC_TrimGalore_STAR.sh`
+
+- Raw read quality control using FastQC.
+- Adapter and quality trimming using Trim Galore.
+- Post-trimming quality control using FastQC.
+- Genome alignment using STAR.
+- BAM indexing using SAMtools.
+
+**Input:** Paired-end FASTQ files, `samples.tsv` and STAR genome index.
+
+**Submission:**
+
+```bash
+sbatch 01_FastQC_TrimGalore_STAR.sh \
+    samples.tsv \
+    reference/STAR_index \
+    results
+```
+
+**Output:** Quality control reports, trimmed FASTQ files and indexed BAM files in `results/star/`.
+
+The BAM files serve as inputs for exomePeak2 peak calling (02), differential enrichment (03) and featureCounts quantification (04).
+
+### 02. RNA Methylation-Associated Peak Calling
+
+**Scripts:** `RIP/02_exomePeak2.R`, `RIP/02_submit.sh`
+
+Identifies m5C-associated enriched RNA regions by comparing each RIP library against its matched Input library using exomePeak2.
+
+**Input:** Indexed BAM files from step 01, `samples.tsv` and GTF annotation.
+
+**Submission:**
+
+```bash
+sbatch 02_submit.sh \
+    samples.tsv \
+    results/star \
+    reference/annotation.gtf \
+    results/exomePeak2
+```
+
+**Output:** Individual-sample peak calling results and R objects in `results/exomePeak2/`.
+
+### 03. Differential Enrichment Analysis
+
+**Scripts:** `RIP/03_exomePeak2_diff.R`, `RIP/03_submit.sh`
+
+Identifies differentially enriched RNA regions between experimental conditions using biological replicates and matched RIP and Input libraries.
+
+**Input:** Indexed BAM files from step 01, `samples.tsv` and GTF annotation.
+
+**Submission:**
+
+```bash
+sbatch 03_submit.sh \
+    samples.tsv \
+    results/star \
+    reference/annotation.gtf \
+    results/exomePeak2_diff \
+    WT KO
+```
+
+The final two arguments specify the control and comparison groups, respectively.
+
+**Output:** Differential enrichment results for KO versus WT in `results/exomePeak2_diff/`.
+
+### 04. Gene-Level Quantification
+
+**Script:** `RIP/04_featureCounts.sh`
+
+Quantifies gene-level fragments overlapping exons in RIP and Input libraries using featureCounts.
+
+**Input:** Aligned BAM files from step 01 and GTF annotation.
+
+**Submission:**
+
+```bash
+sbatch 04_featureCounts.sh \
+    results/star \
+    reference/annotation.gtf \
+    results/featureCounts
+```
+
+**Output:**
+
+- `gene_counts.txt`
+- `gene_counts.txt.summary`
+
+Steps 02, 03 and 04 independently use the BAM files generated in step 01.
+
