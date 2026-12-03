@@ -1,0 +1,7 @@
+sample	group	replicate	fastq_1	fastq_2
+WT1	WT	1	data/WT1_Ribo_1.non_rRNA.fastq.gz	data/WT1_Ribo_2.non_rRNA.fastq.gz
+WT2	WT	2	data/WT2_Ribo_1.non_rRNA.fastq.gz	data/WT2_Ribo_2.non_rRNA.fastq.gz
+WT3	WT	3	data/WT3_Ribo_1.non_rRNA.fastq.gz	data/WT3_Ribo_2.non_rRNA.fastq.gz
+KO1	KO	1	data/KO1_Ribo_1.non_rRNA.fastq.gz	data/KO1_Ribo_2.non_rRNA.fastq.gz
+KO2	KO	2	data/KO2_Ribo_1.non_rRNA.fastq.gz	data/KO2_Ribo_2.non_rRNA.fastq.gz
+KO3	KO	3	data/KO3_Ribo_1.non_rRNA.fastq.gz	data/KO3_Ribo_2.non_rRNA.fastq.gz
