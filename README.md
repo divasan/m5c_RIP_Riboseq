@@ -143,4 +143,103 @@ Steps 02, 03 and 04 independently use the BAM files generated in step 01.
 - Reference genome: GRCm39 (mm39)
 - Gene annotation: [GENCODE vM32](https://www.gencodegenes.org/mouse/release_M32.html)
 
+### 01. Read Merging and Quality Control
+
+**Script:** `Ribo/01_fastp_merge.sh`
+
+- Read-length distribution analysis before merging.
+- Adapter trimming and paired-end read merging using fastp.
+- Read-length distribution analysis after merging.
+
+**Input:** rRNA-depleted paired-end FASTQ files and `samples.tsv`.
+
+**Submission:**
+
+```bash
+sbatch 01_fastp_merge.sh \
+    samples.tsv \
+    results/merged
+```
+
+**Output:** Merged FASTQ files, fastp HTML and JSON reports, and read-length summaries in `results/merged/`.
+
+### 02. Alignment and BAM Filtering
+
+**Script:** `Ribo/02_Bowtie2_SAMtools.sh`
+
+- Genome and transcriptome index generation using Bowtie2.
+- Genome alignment using `--very-sensitive-local` and `-k 20`.
+- Transcriptome alignment using default Bowtie2 parameters.
+- BAM sorting and indexing using SAMtools.
+- Genome alignment filtering at MAPQ ≥ 10, excluding unmapped, secondary and supplementary alignments.
+
+**Input:** Merged FASTQ files from step 01, `samples.tsv`, reference genome FASTA and transcriptome FASTA.
+
+**Submission:**
+
+```bash
+sbatch 02_Bowtie2_SAMtools.sh \
+    samples.tsv \
+    results/merged \
+    reference/genome.fa \
+    reference/transcripts.fa \
+    results/alignment
+```
+
+**Output:**
+
+- `results/alignment/genome_bams/`
+- `results/alignment/transcript_bams/`
+- `results/alignment/filtered_bams_mapq10/`
+- `results/alignment/mapping_summary.tsv`
+
+### 03. Region-Specific Ribosome Occupancy Quantification
+
+**Script:** `Ribo/03_featureCounts.sh`
+
+Quantifies ribosome-associated reads overlapping CDS, exon and UTR regions using featureCounts, aggregated by gene ID.
+
+**Input:** MAPQ-filtered genome BAM files from step 02 and GTF annotation.
+
+**Submission:**
+
+```bash
+sbatch 03_featureCounts.sh \
+    results/alignment/filtered_bams_mapq10 \
+    reference/annotation.gtf \
+    results/featureCounts
+```
+
+**Output:**
+
+- `ribo_CDS_counts_mapq10.txt`
+- `ribo_exon_counts_mapq10.txt`
+- `ribo_UTR_counts_mapq10.txt`
+
+### 03. Additional Region-Specific Quantification (Optional)
+
+**Script:** `Ribo/03_featureCounts_SAF.sh`
+
+Quantifies ribosome-associated reads across CDS, exon, 5′ UTR, 3′ UTR and combined UTR regions using gene-name-based SAF annotations.
+
+**Input:** MAPQ-filtered genome BAM files from step 02 and pre-generated SAF annotation files.
+
+**Submission:**
+
+```bash
+sbatch 03_featureCounts_SAF.sh \
+    results/alignment/filtered_bams_mapq10 \
+    reference/SAF \
+    results/featureCounts_SAF
+```
+
+**Output:**
+
+- `ribo_CDS_counts_mapq10_named.txt`
+- `ribo_exon_counts_mapq10_named.txt`
+- `ribo_5UTR_counts_mapq10_named.txt`
+- `ribo_3UTR_counts_mapq10_named.txt`
+- `ribo_UTR_counts_mapq10_named.txt`
+
+
 
