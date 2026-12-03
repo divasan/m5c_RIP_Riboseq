@@ -26,6 +26,7 @@ The workflows encompass:
 ### Reference Annotation
 
 - Organism: *Mus musculus*
+- Reference genome: GRCm39 (mm39)
 - Gene annotation: [GENCODE vM32](https://www.gencodegenes.org/mouse/release_M32.html)
 
 ### 01. Read Preprocessing and Alignment
