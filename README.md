@@ -241,5 +241,50 @@ sbatch 03_featureCounts_SAF.sh \
 - `ribo_3UTR_counts_mapq10_named.txt`
 - `ribo_UTR_counts_mapq10_named.txt`
 
+## 3. Differential Translational Efficiency Analysis
+
+### Method 1. DESeq2
+
+**Script:** `Ribo/DESeq2/01_DESeq2_TE.R`
+
+Identifies differential RNA abundance, ribosome occupancy and translational efficiency between experimental conditions using a group-by-assay interaction model in DESeq2.
+
+**Statistical model:**
+
+```r
+~ group + assay + group:assay
+```
+
+The interaction term identifies changes in ribosome occupancy relative to changes in RNA abundance.
+
+**Input:** Matched RNA-seq and Ribo-seq count matrices and sample metadata generated in step 04.
+
+**Submission:**
+
+```bash
+Rscript DESeq2/01_DESeq2_TE.R \
+    results/TE/ribo_featurecounts_clean.tsv \
+    results/TE/rna_salmon_input_clean.tsv \
+    results/TE/sample_metadata.tsv \
+    results/DESeq2 \
+    WT KO
+```
+
+The final two arguments specify the control and comparison groups, respectively.
+
+**Output:**
+
+- `RNA_KO_vs_WT.tsv`
+- `Ribo_KO_vs_WT.tsv`
+- `TE_KO_vs_WT.tsv`
+- `DESeq2_summary_KO_vs_WT.tsv`
+
+**Differential TE thresholds:**
+
+| Category | Criteria |
+|----------|----------|
+| High confidence | FDR < 0.05 and absolute log2FC ≥ 1 |
+| Medium confidence | FDR < 0.25 and absolute log2FC ≥ 1 |
+| Exploratory | Absolute log2FC ≥ 1.5 |
 
 
